@@ -1,6 +1,8 @@
 # wallit
 
-A panogramic wallpaper tool that changes alongside your workspace optimized for window managers 
+A wallpaper for Wayland that changes with your workspace. Each workspace shows its own picture, and when you switch, the wall slides sideways to the next one. The pictures can be separate files or one long panorama.
+
+It is a small Rust program. It follows workspaces through the standard `ext-workspace-v1` protocol, or through the IPC of Mango, Hyprland, Sway and niri. When nothing moves it uses no CPU.
 
 ## Requirements
 
@@ -142,7 +144,7 @@ Measured on an Intel i9-13900H, the laptop panel at 2880x1620 120 Hz on the Inte
 | CPU sliding | about 2.4 ms per frame, roughly 25 to 30 percent of one core while a slide runs |
 | GPU | none, it writes shared memory buffers |
 | Frame rate | one frame per compositor frame callback, 120 fps alone on the laptop panel. Both monitors sliding together: 60 to 90 fps laptop, 35 to 60 fps HDMI. The limit there is the compositor |
-| RAM | about 320 MB, of which 267 MB is the mapped cache that the kernel can drop |
+| RAM | about 400 MB counted as resident: 267 MB is the mapped cache (file pages the kernel can drop), 52 MB frame buffers shared with the compositor, 82 MB private |
 | Disk | cache of 187 MB for 2880x1620 and 83 MB for 1920x1080 |
 | Startup | 15 ms with a cache, 0.3 to 0.4 s per monitor to build it |
 
