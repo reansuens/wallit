@@ -1,8 +1,6 @@
 # wallit
 
-A wallpaper for Wayland that changes with your workspace. Each workspace shows its own picture, and when you switch, the wall slides sideways to the next one. The pictures can be separate files or one long panorama.
-
-It is a small Rust program. It follows workspaces through the standard `ext-workspace-v1` protocol, or through the IPC of Mango, Hyprland, Sway and niri. When nothing moves it uses no CPU.
+A pangoramic wallpaper tool optmized for wayland window managers written in Rust.
 
 ## Requirements
 
